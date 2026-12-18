@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "address": { "type": "string", "nullable": true, "description": "Trimmed input mint address." },
+      "verdict": { "type": "string", "nullable": true, "description": "RugBuster verdict label." },
+      "risk_score": { "type": "number", "nullable": true, "minimum": 0, "maximum": 100, "description": "RugBuster risk score." },
+      "reasons": {
+        "type": "array",
+        "nullable": true,
+        "items": { "type": ["string", "object"] },
+        "description": "RugBuster risk flags, or the API summary when no flags are supplied."
+      },
+      "summary": { "type": "string", "nullable": true, "description": "RugBuster verdict summary or note." },
+      "not_checked": {
+        "type": "array",
+        "nullable": true,
+        "items": { "type": ["string", "object"] },
+        "description": "Findings the API could not establish."
+      },
+      "error": { "type": "string", "nullable": true, "description": "Lookup error code, if any." },
+      "http_status": { "type": "integer", "nullable": true, "description": "HTTP status when known, or 429 for lookups skipped during a run-level cooldown." }
+    },
+    "required": ["address", "verdict", "risk_score", "reasons", "summary", "not_checked", "error", "http_status"],
+    "additionalProperties": false
+  },
+  "views": {
+    "overview": {
+      "title": "Token risk results",
+      "transformation": { "fields": ["address", "verdict", "risk_score", "summary", "reasons", "error"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "address": { "label": "Mint address", "format": "text" },
+          "verdict": { "label": "Verdict", "format": "text" },
+          "risk_score": { "label": "Risk score", "format": "number" },
+          "summary": { "label": "Summary", "format": "text" },
+          "reasons": { "label": "Reasons", "format": "array" },
+          "error": { "label": "Lookup error", "format": "text" }
+        }
+      }
+    }
+  }
+}

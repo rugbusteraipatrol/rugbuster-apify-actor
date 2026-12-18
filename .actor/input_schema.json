@@ -1,0 +1,27 @@
+{
+  "title": "RugBuster Solana Token Check",
+  "description": "Check the risk signals for 1 to 50 Solana token mint addresses.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "addresses": {
+      "title": "Solana token mint addresses",
+      "description": "Enter 1 to 50 base58 mint addresses, one per line.",
+      "type": "array",
+      "editor": "stringList",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "maxItems": 50,
+      "prefill": ["So11111111111111111111111111111111111111112"]
+    },
+    "maxConcurrency": {
+      "title": "Maximum concurrent lookups",
+      "description": "Number of lookups that may overlap. The request rate limit applies across all lookups.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 2
+    }
+  },
+  "required": ["addresses"]
+}

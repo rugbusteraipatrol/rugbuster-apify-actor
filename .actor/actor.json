@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "rugbuster-solana-token-check",
+  "title": "RugBuster Solana Token Check",
+  "description": "Check up to 50 Solana token mints for rug-pull signals. Get RugBuster verdicts, risk scores, and reasons in an exportable dataset.",
+  "version": "0.0",
+  "buildTag": "latest",
+  "meta": {
+    "generatedBy": "Codex with GPT-6"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
